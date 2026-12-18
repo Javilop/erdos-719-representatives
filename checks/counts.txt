@@ -1,0 +1,8 @@
+Section 9: 2520 pairs before filtering, 17 labelled cases, 14 patterns.
+Two independent tables agree. All eight arrow patterns passed.
+Mixed uses: 7704 candidate pairs checked, no witness.
+Both auxiliary uses and all 22 joint label classes passed.
+Section 13: 41 maximum packings of size 6, 17 faces returned.
+Construction on 96 ordered/oriented auxiliary configurations and two mixed cases.
+All 26624 extensions of five fixed products: 8592 covers, 2048 with exceptions, 15984 packings.
+All 16 negative controls rejected.

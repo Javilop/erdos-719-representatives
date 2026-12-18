@@ -1,0 +1,563 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Disjoint representatives in products of four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-representatives}{\texttt{github.com/Javilop/erdos-719-representatives}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\row}[1]{\binom{#1}{4}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\act}{\mathcal A}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Disjoint representatives in\\products of four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the covering bound $\tau\le 3\nu$ for a class of
+families of four-sets specified by disjoint representatives in
+a maximum packing. The packing allows a choice between two rows in
+some positions. The other positions have one row each. They
+may be arbitrarily numerous if they all contain a common pair
+of points. With at most three such positions no further
+hypothesis is needed. The key case is when three positions
+make requests of one pair of rows that can afford only two.
+Four simultaneous replacements then force an additional pair.
+We prove that distinct groups of three can use these additional
+pairs without conflict.
+
+\sect{1}{The covering problem}
+Let $\F$ be any finite family of distinct four-element sets,
+called \emph{rows}. A face is a triple. Rows \emph{touch} if
+they share a face, including when equal, and \emph{avoid} each
+other otherwise. Let $\nu$ be the maximum size of a packing,
+a set of pairwise avoiding rows. Let $\tau$ be the fewest
+faces covering all rows by inclusion. The four-set case of
+the conjecture of Aharoni and Zerbib~\cite[Conjecture 1.10]{az}
+asks whether $\tau\le3\nu$.
+
+We work with products in the sense of~\cite{prod}. There are
+$m$ groups, each consisting of one row (a \emph{single}) or
+two distinct touching rows (a \emph{pair}). Rows in different
+groups avoid one another. Choosing one row per group therefore
+gives a packing of size $m$. A row \emph{blocks} a pair if
+it touches both its rows.
+\newsec{2}{A test using two representatives per single}
+For each single $U_i$ choose a two-set $e_i\subset U_i$ and put
+$D_i=U_i\ol e_i$. Require the sets $e_i$ to be pairwise disjoint.
+Call $i,j$ \emph{reciprocal} if
+\[
+           D_i\cap e_j\ne\varnothing,\qquad
+           D_j\cap e_i\ne\varnothing
+           \qquad (i\ne j).
+\]
+Let $\bad$ consist of the rows $e_i\cup e_j$ of $\F$ for
+reciprocal $i,j$ that block no pair.
+
+\heading{Theorem}
+Given the groups and representatives above, one can construct,
+in polynomial time in the explicit input, either a packing of
+size $m+1$ or at most $3m$ faces covering $\F\ol\bad$.
+In particular, if $m=\nu$ and $\bad=\varnothing$, then
+$\tau\le 3\nu$.
+
+\heading{Three singles}
+With at most three singles the test always applies with
+$\bad=\varnothing$. For three, order them cyclically as $U,V,W$
+and take any two points in each of
+\[
+                   U\ol V,\quad V\ol W,\quad W\ol U .
+\]
+These differences have size at least two, are pairwise disjoint
+and preclude reciprocity. For two use both differences and
+for one use any two points. This extends the two-single
+conclusion of~\cite[Theorem 2]{prod}.
+
+\heading{A common pair}
+If all singles contain the same two points $x,y$, take
+$D_i=\{x,y\}$ throughout. Two singles cannot share a third
+point, so their representatives are disjoint. No two indices
+are reciprocal. The paired groups need not contain $x$ or $y$.
+This last freedom goes beyond the common-core calculation
+for a whole maximum packing in~\cite[Section 3]{matching}.
+\newsec{3}{Further ways to choose the representatives}
+Throughout these examples the paired groups can be arbitrary
+subject to the product conditions of Section~1.
+
+\heading{One common point}
+Suppose every single contains $x$ and every subfamily of $s\ge1$
+singles has union of size at least $2s+1$. Choose disjoint $e_i$
+in the sets $U_i\ol\{x\}$ using Hall's theorem with two copies of
+each set. Indeed any sublist involving $s$ different singles has
+length at most $2s$ and union of size at least $2s$. A reciprocal
+pair would share $x$ and one point from each of its two
+disjoint representative sets, contradicting avoidance.
+
+\heading{Expansion without a common point}
+If every $s$ singles have union of size at least $3s$, choose
+disjoint three-sets $C_i\subset U_i$ by the same argument with
+three copies. Let $u_i$ be the remaining point. Draw an arrow
+$i\to j$ if $u_i\in C_j$, giving outdegree at most one. For each
+mutual pair of arrows omit $u_j$ from $C_i$ and $u_i$ from $C_j$.
+In every other $C_i$ omit any one point. Use the resulting
+two-sets as $e_i$. Reciprocity would have required a mutual
+pair of arrows, and both of its incidences have been removed.
+
+\heading{Sparse intersections}
+Join two singles whenever they have at least one common point.
+Suppose each connected component has at most one cycle.
+Orient each tree towards a root and each cycle cyclically,
+directing any attached trees towards the cycle. Every single
+has at most one outgoing edge. Choose its two representatives
+outside the single it points to, or freely if it points to none.
+On every edge one choice avoids the other single entirely,
+which proves both disjointness and absence of reciprocity.
+
+In general each index has at most two reciprocal neighbors,
+since its $D_i$ has size two and the $e_j$ are disjoint.
+\newsec{4}{The faces to be covered}
+Use $+$ for adjoining a point and write short sets by listing
+their points. If a row touches no single and blocks no pair,
+choose in each pair a row avoiding it. Together with the
+singles and the extra row this is a packing of size $m+1$.
+This independent choice argument also occurs for triangle
+packings in~\cite[Lemma 2.2]{vuong}.
+
+For each $U_i$ buy the two faces $D_i+p$ with $p\in e_i$.
+These cover the single itself. Any remaining row touching it
+must contain $e_i$ and exactly one point of $D_i$. Hence a
+remaining row touching two singles must equal $e_i\cup e_j$
+for reciprocal $i,j$. Unless it blocks a pair it is in $\bad$.
+
+\heading{The lists}
+Besides rows blocking pairs we need only cover the remaining
+rows touching exactly one single $U_i$ and blocking no pair.
+Call these rows \emph{local}. Write $D_i=xy$. They are
+\[
+     e_i+x+u\quad (u\in L_i),\qquad
+     e_i+y+v\quad (v\in R_i)
+\]
+for lists of tips outside $U_i$. Make one request for each
+\emph{unordered} pair of distinct tips $u,v$ with $u\in L_i$,
+$v\in R_i$. A request is satisfied if we buy $e_i+u$ or $e_i+v$.
+One such face removes a tip from both lists.
+
+Once all requests are satisfied, a single additional face at
+$i$ suffices. If one list is empty, use $e_i$ with the point
+of $D_i$ for the other list. If both are nonempty, every
+remaining tip on either side is the same, and we use $e_i$
+with that tip. This accounts for at most three faces per single.
+We shall satisfy the requests and cover the rows blocking pairs
+within three faces per pair.
+\newsec{5}{The two forms of a witness}
+Write a paired group as $H+p,H+q$ with $|H|=3$. Apart from
+rows containing $H$, its blockers can only be
+\[
+            Q_h=(H\ol\{h\})+p+q,\qquad h\in H.
+\]
+Indeed a blocker missing $h$ needs the other two points of
+$H$ and both $p,q$. We always buy $H$. Any two $Q_h$ share
+a face, so two further faces suffice for all three. We can
+prescribe one of those faces to be $B+p$ or $B+q$ for any
+two-set $B\subset H$, as this already covers one $Q_h$.
+
+Fix a request at $U_i=e_i+x+y$ from the local rows
+$e_i+x+u$ and $e_i+y+v$. They avoid each other. Replace $U_i$
+by both. This gives a larger packing after suitable choices
+elsewhere unless there is a pair whose ends are touched by
+the two rows respectively. Each row avoids the other end.
+Such a witness has one of two forms~\cite[Section 3]{prod}.
+\[
+\begin{array}{c|c|c}
+\text{form}&H&\{p,q\}\\ \hline
+\text{I}& e_i+z & \{u,v\}\\
+\text{II}& \{a,u,v\},\quad a\in e_i & \{x,y\}
+\end{array}
+\]
+In I, $z$ is outside $U_i\cup\{u,v\}$. In II we call $a$
+the anchor.
+
+To see the list, each end contains exactly two points of $U_i$
+and its local tip. Thus $p,q$ are either both outside $U_i$ or
+both inside. In the first case $H\cap U_i$ must be $e_i$,
+and $H$ cannot contain a tip since that local row avoids
+the opposite end. In the second case both tips belong to $H$,
+whose point of $U_i$ lies in $e_i$. This forces the remaining
+points in the ends to be $x,y$.
+\newsec{6}{Allocating requests to pairs}
+For every request take a witness, preferring form I whenever
+possible. The order of the tips does not matter. Either form
+in Section~5 works for both orders if both give local rows.
+A paired group can receive at most one request from a fixed
+single, since the form and the unordered pair of tips are
+determined.
+
+\heading{Form I}
+Here $e_i\subset H$, so at most one single can use this group
+in form I. Either of its requested faces can be prescribed by
+Section~5. If there is also a request of form II, its anchor
+must be the third point $z$ of $H$, by disjointness. Its
+initial face $zpq$ covers both $Q_h$ with $h\ne z$.
+The form I payment covers $Q_z$. The last payment can
+therefore satisfy this form II request. No third request
+is possible in this case.
+
+\heading{Form II alone}
+Each anchor is a point of $H$ belonging to its owner's $e_i$.
+An initial face $apq$ covers the two $Q_h$ with $h\ne a$.
+For one request, buy a face of $Q_a$ and either requested
+face. For two requests the anchors are different, so all
+$Q_h$ are already covered. Buy one face for each request.
+These arguments allow either tip for every request.
+
+\heading{Three requests}
+The remaining case is a group with three form II requests.
+Write its rows $xabc,yabc$. The three singles have the same
+$D_i=xy$ and their representative sets have the form
+\[
+                         aA,\qquad bB,\qquad cC .
+\]
+The six letters are distinct, and $x,y$ are outside those
+six points. The requests are $bc$ at $aA$, $ac$ at $bB$
+and $ab$ at $cC$. All three $Q_h$ are already covered,
+but after buying $abc$ there are only two payments left.
+\newsec{7}{Several groups on three representative sets}
+For fixed $aA,bB,cC$ with common $D_i=xy$, collect
+\emph{all} paired groups with ends $x,y$ and core $H$ taking
+one point from each of $aA,bB,cC$. Use $H$ as the label of
+the group. Such a group can have only the three requests in
+Section~6, with letters exchanged if necessary. Its three
+$Q_h$ are covered initially even if fewer requests occur.
+
+Labels are binary words of length three. Their mutual
+distances are at least two, since sharing two points of $H$
+would give touching rows in different groups. There are at
+most four words, by deleting any coordinate. Two words at
+distance three exclude any third word, as its distances to
+those two would sum to three.
+
+\heading{A pair at distance two}
+For $abc$ and $ABc$, buy $aA+c$ at the first and $bB+c$
+at the second. These payments satisfy the possible requests
+of the first two owners at \emph{both} groups. Each group
+can pay the remaining request of the third owner. This also
+settles four groups, by dividing them into two pairs.
+
+\heading{Three groups}
+Permuting sets and interchanging points within sets gives
+the labels $abc,ABc,AbC$. Use one payment at each as follows.
+\[
+\begin{array}{c|c|c}
+\text{group}&\text{payment}&\text{also helps at}\\ \hline
+abc & aA+c & ABc\\
+ABc & bB+A & AbC\\
+AbC & cC+b & abc
+\end{array}
+\]
+Each group benefits at two distinct owners. Its last payment
+covers the third if needed.
+
+It remains to consider a group with three requests and no
+label at distance two. We call such a group \emph{isolated}.
+Its complementary label might be present.
+\newsec{8}{Replacing three rows by four}
+Let $abc$ be isolated. At each of the three owners take the two
+local rows giving its request. For example $aA$ uses one of
+$b,c$ with $x$ and the other with $y$. Draw an arrow from
+each anchor to each of the other two and label it with the
+letter $x$ or $y$ used for that tip. The number of arrows
+labelled $x$ is three, so some two opposite arrows have
+different labels.
+
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw=sea,fill=sea!5,minimum size=7mm},
+   tip/.style={inner sep=1pt,fill=white},scale=0.95]
+\node[vertex] (a) at (-2,0) {$a$};
+\node[vertex] (b) at (2,0) {$b$};
+\node[vertex] (c) at (0,1.8) {$c$};
+\draw[->,sea,thick] (a) to[bend left=12] node[tip] {$x$} (b);
+\draw[->,ink,thick] (b) to[bend left=12] node[tip] {$y$} (a);
+\draw[->,ink] (a) to[bend left=19] node[tip] {$y$} (c);
+\draw[->,ink] (c) to[bend left=19] node[tip] {$y$} (a);
+\draw[->,sea] (b) to[bend left=19] node[tip] {$x$} (c);
+\draw[->,sea] (c) to[bend left=19] node[tip] {$x$} (b);
+\end{tikzpicture}
+
+{\small The arrows in Section~13. The labels differ on $a,b$.}
+\end{center}
+
+After relabelling we have the following four local rows at
+the owners $aA,bB$.
+\[
+ \begin{array}{ll}
+       L_1=xaAb, & L_2=yaAc,\\[2pt]
+       L_3=ybBa, & L_4=xbBc .
+ \end{array}
+\]
+The six intersections in index order are $aA,ab,xb,ya,c,bB$.
+In particular they form a packing. Each avoids every single
+except its owner. Delete the two owners and the group $abc$
+from the choice of one row per group. Insert the four rows
+instead. Unless some other paired group has both ends touched
+by these four rows, we can finish with one avoiding choice
+in every other group and obtain $m+1$ rows.
+
+Suppose then that another pair has both ends touched.
+No $L_i$ alone blocks a pair. Hence some $L_i,L_j$ touch
+opposite ends, each avoiding the other end. This is the
+extra group that will accommodate the third request.
+
+\heading{Free faces}
+Each $L_i$ already shares two faces with its single and the
+original group $abc$, one with each. No other group can
+contain either face. For example the available faces of
+$L_1$ are $aAb$ and $xAb$. The next section uses just these
+two choices per row.
+\newsec{9}{The possible extra groups}
+The table lists the possible cores and ends, before using
+the preference for form I or isolation. Here $d$ is a point
+outside $x,y,a,A,b,B,c,C$. Letters in the last column are
+the two points added separately to $H$.
+\[
+\begin{array}{c|c|c}
+ij&H&\text{ends}\\ \hline
+12 & aAB,\ aAC,\ aAd & bc\\
+13 & abC,\ abd & AB\\
+14 & bBA & ac\\
+23 & aAB & bc\\
+24 & ABc & xy,\ by,\ ax,\ ab\\
+34 & bBA,\ bBC,\ bBd & ac
+\end{array}
+\]
+
+Here are details for checking exhaustiveness. In order from
+$L_1$ to $L_4$ the two free faces are
+\[
+  (aAb,xAb),\quad(aAc,yAc),\quad
+  (bBa,yBa),\quad(bBc,xBc).
+\]
+Choose one face $S$ and $T$ at the two rows. Their union fits
+in five points. Neither can lie wholly in $H$ since its row
+avoids the opposite end.
+
+If $S,T$ have two common points, those points must lie in
+$H$, the respective differences are the ends, and $H$ needs
+one point outside $S\cup T$. If they have one common point,
+their union gives all five points. Choose the ends in
+$S\ol T$ and $T\ol S$, one from each, leaving $H$. There are
+only four choices in this case. Retain the choices whose
+rows avoid $xyaA,xybB,xycC,xabc,yabc$ and the opposite
+local row. These rules give the table.
+
+For instance in line $13$ the choice $aAb,bBa$ forces
+$H=ab+z$ with ends $A,B$. The known rows exclude $x,y,c$
+as $z$, leaving $C$ or $d$. Using $xAb$ instead forces an
+extension of $xAb$ by $a$ or $B$ when paired with $bBa$.
+Either extension touches a known row.
+\newsec{10}{Using the extra group}
+Lines $12$ and $23$ provide a form I witness for $aA$ with tips
+$b,c$. In particular $aAB$ with ends $b,c$ can perform this
+role even when found through $L_2,L_3$. Lines $14$ and $34$
+likewise give form I for $bB$. All these possibilities are
+excluded by our preference in Section~6. The choice $xy$ on
+line $24$ is excluded by isolation. This leaves two uses of
+an extra group.
+
+\heading{Use 1, line 13}
+Write $H=abz$ with $z=C$ or $d$, and ends $A,B$.
+Buy $aA+b$. This satisfies the request $bc$ of $aA$ at
+the original group and covers $Q_z$ at the extra group.
+There is no full representative set in $abz$, so this
+extra group has no form I request. The only possible form II
+request would have anchor $z$ and direction set $AB$.
+Indeed $a,b$ represent singles with direction set $xy$.
+If there is such a request, $AB+z$ was bought initially
+and covers $Q_a,Q_b$. The remaining payment can satisfy
+that request. Otherwise the remaining payment covers both
+$Q_a,Q_b$.
+
+\heading{Use 2, line 24}
+Here $H=ABc$, with ends $by,ax$ or $ab$.
+If an end is $a$, buy $aA+c$. Otherwise buy $bB+c$.
+In either case this satisfies a request at the original
+group. It is an allowed prescription from Section~5 for
+the extra group. That group itself has no requests. Its
+core has one point from each of three distinct representative
+sets, and none of their owners has the required direction
+set for a form II request.
+
+In either use the two other requests at the isolated group
+are paid there. To finish we need the extra groups to be
+distinct across all isolated groups.
+\newsec{11}{Why two replacements cannot compete}
+A fixed extra group allows at most one assignment of use 1.
+The ends $A,B$ determine their representative sets uniquely
+and thus their mates $a,b$ and common direction set $xy$.
+Two original groups with ends $x,y$ and cores containing $a,b$
+would touch across groups.
+
+For use 2 the core determines the three representative sets
+and their common direction set. At least one end, say $a$,
+lies outside $xy$ and identifies an anchor of the original
+group. Two different labels on these three sets containing
+$a$ would be at distance two, contradicting isolation.
+
+\heading{The mixed case}
+Suppose an extra group serves $abc$ by use 1 and another
+isolated group by use 2. In the first notation its core is
+$abz$ with ends $A,B$. For use 2 its core meets three
+representative sets with common direction set $xy$, since
+the owners of $a,b$ already have that set. Both ends are
+outside $xy$. The second isolated group must consequently
+have label $ABz$, with the same ends $x,y$ as $abc$.
+We have $z\ne c$, since $abz$ cannot be the original core.
+
+At $aA$, the two assigned requests have tips $b,c$ and
+$B,z$. In the second request take the local row with letter
+opposite to the one using tip $b$ in the first. Its tip
+$t\in\{B,z\}$ differs from $b$. Thus the request with tips
+$b,t$ must have a witness unless there is a larger packing.
+
+Form I would use a row containing $aAb$. This face already
+occurs in the extra group, which is not of form I here.
+Form II would have ends $x,y$ and core $abt$ or $Abt$.
+The first shares $a,b$ with $abc$, the second shares $A,t$
+with $ABz$. In each case it is a distinct, forbidden group.
+Thus distinct isolated groups use distinct extra groups.
+\newsec{12}{Conclusion and scope}
+Start by checking every row and every request for the larger
+packings in Sections 4 and 5. If neither check succeeds, assign
+all requests. Process the groups of Section~7 together where
+specified. Each isolated group now gives either a packing
+of size $m+1$ by Section~8 or an extra group of Section~10.
+The extra groups can be used simultaneously by Section~11.
+They cannot themselves be groups treated jointly in Section~7.
+For use 1 at most one of their core points has the right
+direction set, and for use 2 none does.
+
+Use Section~6 on the remaining groups. Every pair costs at
+most three faces including its core. Every request is now
+satisfied, so Section~4 finishes the singles within their
+allowance. This proves the theorem. All searches use at most
+a polynomial number of rows and groups, and the label classes
+in Section~7 have size at most four. The algorithm presumes
+the representatives are supplied. It need not find a maximum
+packing.
+
+\heading{Application to Erdős--Sauer}
+For a simple triple system $G$ on $n$ points take $\F$ to
+consist of all four-sets having all four faces in $G$.
+A cover leaves, after deletion, a tetrahedron-free system.
+When $m=\nu$ and the test has $\bad=\varnothing$, we obtain
+\[
+       |G|-3\nu\le |G|-\tau\le \ex_3(n,K_4^{(3)}).
+\]
+Using each packed tetrahedron as one part and the other
+triples as single parts saves $3\nu$ parts. This proves the
+corresponding case of Erdős Problem~719~\cite{er,bloom}.
+The test can also be used on four-set families produced by
+the link reduction of Davis and contributors~\cite{link}.
+The result is conditional on the stated product and
+representative hypotheses.
+\newsec{13}{An example requiring the extra group in the rule}
+On ten points take the four singles
+$xyaA,xybB,xycC,xydD$ and two pairs
+\[
+             \{xabc,yabc\},\qquad \{abdA,abdB\}.
+\]
+Adjoin the seven rows
+\[
+            xaAb,\ yaAc,\ ybBa,\ xbBc,\ xcCb,\ ycCa,\ xyad .
+\]
+This is a product of size six with the indicated singles.
+The last row touches two singles without blocking a pair.
+Thus the hypothesis for full coverage in~\cite[Theorem 1]{prod}
+does not hold on these data.
+
+To verify the maximum, first omit $xydD,xyad$. Group each
+remaining single with its two local rows. In a packing at
+most two rows can come from each such group, and taking two
+means taking both local rows. Even one double choice excludes
+both $xabc,yabc$. A double choice at $cC$ conflicts with one
+at $aA$ through $yac$, and with one at $bB$ through $xbc$.
+Double choices at both $aA,bB$ exclude both $abdA,abdB$.
+Counting with zero, one or two double choices gives at most
+five rows in every case. The two omitted rows touch each other,
+so the full packing number is six.
+
+Take $D_i=xy$ throughout. All three requests at the first
+three singles use the isolated group $abc$. The group with
+core $abd$ has use 1 and can pay $aA+b$. The row $xyad$ is
+already covered by the initial faces. The example illustrates
+the allocation in this proof, without a claim about the minimum
+cover or other presentations.
+
+\heading{Files and authorship}
+The PDF, source, constructive algorithm and supplementary
+checks are at
+\begin{center}\small\repo\end{center}
+The proof above is independent of the programs.
+Javi Lopez directed the work and made extensive use of
+OpenAI Codex (GPT-6) for the mathematics, code and writing.
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{prod} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/59f0085b074d65cf6a99e7754d628c8174ec9879/paper.pdf}{Products of maximum packings of four-sets}, 18 December 2026.
+\bibitem{matching} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-matching-domains/blob/5fadf2577bcef640d4675dd746f6d9096b46ceb2/paper.pdf}{Matching domains for packing and covering four-sets}.
+18 December 2026.
+\bibitem{vuong} N. M. Vuong.
+\href{https://arxiv.org/abs/2612.12882}{A third of the way from 3 to 2:
+An improved upper bound for Tuza's conjecture}.
+arXiv:2612.12882.
+\end{thebibliography}
+\endgroup
+\end{document}
