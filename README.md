@@ -21,6 +21,8 @@ In the key step, three requests reach a paired position after only two payments 
 
 The [new formal supplement](formal-full/) starts with the actual rows, paired positions and representatives. It proves the [full statement of the alternative](formal-full/RepAudit.lean), both principal corollaries and the [Erdős–Sauer application](formal-full/RepApplication.lean). The [proof guide](formal-full/GUIDE.md) covers the four-row insertion, the complete projection argument and two checks for competing uses. The [search guide](formal-full/SEARCH.md) explains the polynomial construction and the precise scope of its formal bounds. See the [separate workflow](.github/workflows/full.yml).
 
+The [verification guide](formal-full/VERIFICATION-GUIDE-uda8fn.md) checks the running-time argument of the search guide step by step against the Lean theorems.
+
 ## Earlier Lean check of two uses of the same extra group
 
 The [formal proof](formal/Mixed.lean) gives a direct exchange in the mixed case of Section 11. Starting from the named incidences and separate local choices, it constructs a packing of size m+1. The newer supplement also derives the forced incidences in Sections 7–11. See the [proof guide and reproduction commands](formal/README.md).
